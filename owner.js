@@ -7,16 +7,15 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
   }
-
   const sidebar = document.getElementById('sidebar');
   document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
   document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
   document.getElementById('notification').addEventListener('click', () => notify('اعلان زنده‌ای متصل نیست؛ این صفحه در حالت نمونه است.'));
-  document.getElementById('refresh').addEventListener('click', () => notify('داده زنده متصل نیست؛ مقادیر نمونه تغییر نکردند.'));
-  document.getElementById('briefButton').addEventListener('click', () => notify('خلاصه نمایش‌داده‌شده متن نمونه است؛ سرویس LLM پیکربندی نشده.'));
-  document.getElementById('explainButton').addEventListener('click', () => notify('منبع این نما: داده‌های ثابت نمایشی داخل owner.html؛ مدل یا منبع بیرونی وجود ندارد.'));
+  document.getElementById('refresh').addEventListener('click', () => notify('برای داده واقعی، اتصال Supabase را در پنل زنده پیکربندی کنید.'));
+  document.getElementById('briefButton').addEventListener('click', () => notify('خلاصه فعلی متن نمونه است؛ سرویس LLM پیکربندی نشده.'));
+  document.getElementById('explainButton').addEventListener('click', () => notify('منبع پیش‌فرض: داده‌های نمونه ثابت؛ برای نماهای زنده منبع و زمان دریافت نمایش داده می‌شود.'));
 
-  // Draw a lightweight illustrative network on canvas; no WebGL or telemetry is used.
+  // 2D fallback for devices without WebGL or when the optional 3D module cannot load.
   const canvas = document.getElementById('networkCanvas');
   const context = canvas.getContext('2d');
   const scene = document.getElementById('twinScene');
@@ -41,32 +40,34 @@
     const t = now * .00035;
     const points = nodes.map(n => ({ x: n.x * width, y: n.y * height, color: n.color, phase: n.phase }));
     const cx = width / 2, cy = height / 2;
-    points.forEach((p, index) => {
+    points.forEach(p => {
       context.beginPath(); context.moveTo(cx, cy); context.lineTo(p.x, p.y);
       context.strokeStyle = '#7785a044'; context.lineWidth = 1; context.stroke();
       const pulse = stopped ? 0 : (t + p.phase) % 1;
-      const px = cx + (p.x - cx) * pulse, py = cy + (p.y - cy) * pulse;
-      context.beginPath(); context.arc(px, py, 2.2, 0, Math.PI * 2); context.fillStyle = p.color; context.fill();
+      context.beginPath(); context.arc(cx + (p.x - cx) * pulse, cy + (p.y - cy) * pulse, 2.2, 0, Math.PI * 2);
+      context.fillStyle = p.color; context.fill();
       const glow = stopped ? 0 : Math.sin(t * 3 + p.phase) * 1.1;
       context.beginPath(); context.arc(p.x, p.y, 3.7 + glow, 0, Math.PI * 2);
       context.fillStyle = p.color; context.shadowColor = p.color; context.shadowBlur = 12; context.fill(); context.shadowBlur = 0;
     });
-    if (!stopped && !document.hidden) frame = requestAnimationFrame(draw);
+    if (!stopped && !document.hidden && !scene.classList.contains('webgl-ready')) frame = requestAnimationFrame(draw);
   }
   const observer = new ResizeObserver(resize); observer.observe(scene); resize();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !stopped) { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !stopped && !scene.classList.contains('webgl-ready')) { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); } });
   document.getElementById('toggleMotion').addEventListener('click', event => {
     stopped = !stopped;
     event.currentTarget.setAttribute('aria-pressed', String(stopped));
     event.currentTarget.textContent = stopped ? '▶ ادامه حرکت' : 'Ⅱ توقف حرکت';
     cancelAnimationFrame(frame); draw(performance.now());
-    if (!stopped) frame = requestAnimationFrame(draw);
+    window.dispatchEvent(new CustomEvent('delzendeh-motion', { detail: { stopped } }));
+    if (!stopped && !scene.classList.contains('webgl-ready')) frame = requestAnimationFrame(draw);
   });
   document.getElementById('toggle2d').addEventListener('click', event => {
     const flat = scene.classList.toggle('is-flat');
     event.currentTarget.setAttribute('aria-pressed', String(flat));
     event.currentTarget.textContent = flat ? '◉ نمای گراف' : '◉ نمای ساده';
-    notify(flat ? 'نمای ساده فعال شد.' : 'نمای مفهومی شبکه فعال شد.');
+    window.dispatchEvent(new CustomEvent('delzendeh-flat-view', { detail: { flat } }));
+    notify(flat ? 'نمای ساده فعال شد.' : 'نمای سه‌بعدی مفهومی فعال شد.');
   });
 
   const persian = new Intl.NumberFormat('fa-IR');
@@ -93,6 +94,7 @@
   try { decisions = JSON.parse(localStorage.getItem(decisionKey) || 'null'); if (!Array.isArray(decisions)) decisions = seed; }
   catch { decisions = seed; }
   const decisionList = document.getElementById('decisionList');
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
   function renderDecisions() {
     document.getElementById('queueCount').textContent = `${persian.format(decisions.length)} مورد`;
     if (!decisions.length) { decisionList.innerHTML = '<div class="empty">صف نمونه خالی است؛ هیچ اقدام بیرونی انجام نشده.</div>'; return; }
@@ -100,11 +102,15 @@
     decisionList.querySelectorAll('[data-review]').forEach(button => button.addEventListener('click', () => decide(Number(button.dataset.review), 'تأیید نمایشی ثبت شد؛ هیچ کار یا انتشار واقعی انجام نشد.')));
     decisionList.querySelectorAll('[data-dismiss]').forEach(button => button.addEventListener('click', () => decide(Number(button.dataset.dismiss), 'مورد نمونه از صف محلی کنار گذاشته شد.')));
   }
-  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
   function decide(index, message) {
     decisions.splice(index, 1);
-    try { localStorage.setItem(decisionKey, JSON.stringify(decisions)); } catch { /* demo still works for this page session */ }
+    try { localStorage.setItem(decisionKey, JSON.stringify(decisions)); } catch { /* local demo */ }
     renderDecisions(); notify(message);
   }
   renderDecisions();
+
+  const styles = document.createElement('link'); styles.rel = 'stylesheet'; styles.href = 'owner-enhancements.css'; document.head.appendChild(styles);
+  function loadScript(src, callback) { const script = document.createElement('script'); script.src = src; script.onload = callback || (() => {}); script.onerror = () => notify(`بارگذاری ${src} ممکن نشد؛ حالت نمونه ادامه دارد.`); document.head.appendChild(script); }
+  loadScript('owner-3d.js');
+  loadScript('owner-config.js', () => loadScript('owner-live.js'));
 })();

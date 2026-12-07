@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delzendeh.example/schemas/decision-event.v1.json",
+  "title": "Delzendeh Decision Event v1",
+  "description": "Append-only audit envelope. Schema validity does not authorize execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id","correlation_id","actor","domain","intent","risk_tier","inputs","policy","outcome","rationale","created_at"],
+  "properties": {
+    "event_id": {"type":"string","pattern":"^[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "parent_event_id": {"type":"string","pattern":"^[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "correlation_id": {"type":"string","minLength":1,"maxLength":160},
+    "actor": {"type":"object","additionalProperties":false,"required":["type","id"],"properties":{"type":{"enum":["agent","human","system"]},"id":{"type":"string","minLength":1,"maxLength":160},"model_version":{"type":"string","maxLength":120}}},
+    "domain": {"enum":["fx_hedge","pricing","procurement","payment_authorization","contract_generation","iot_action","fraud_block","tax_routing"]},
+    "intent": {"type":"string","minLength":1,"maxLength":2000},
+    "risk_tier": {"enum":["low","medium","high","critical"]},
+    "inputs": {"type":"object","additionalProperties":false,"required":["snapshot_hash","sources","confidence"],"properties":{"snapshot_hash":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},"sources":{"type":"array","maxItems":100,"items":{"type":"string","minLength":1,"maxLength":500}},"confidence":{"type":"number","minimum":0,"maximum":1}}},
+    "policy": {"type":"object","additionalProperties":false,"required":["policy_id","policy_version","limits_checked"],"properties":{"policy_id":{"type":"string","minLength":1,"maxLength":120},"policy_version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},"limits_checked":{"type":"array","maxItems":100,"items":{"type":"object","additionalProperties":false,"required":["name","limit","observed","passed"],"properties":{"name":{"type":"string","minLength":1,"maxLength":120},"limit":{"type":"number"},"observed":{"type":"number"},"passed":{"type":"boolean"}}}}}},
+    "outcome": {"enum":["executed","proposed","approved","rejected","reverted","blocked_by_policy"]},
+    "rationale": {"type":"string","minLength":1,"maxLength":8000},
+    "counterfactual": {"type":"string","maxLength":4000},
+    "hitl": {"type":"object","additionalProperties":false,"properties":{"required":{"type":"boolean"},"approver_id":{"type":"string","maxLength":160},"approved_at":{"type":"string","format":"date-time"},"channel":{"enum":["dashboard","mobile","api"]},"note":{"type":"string","maxLength":2000}}},
+    "effect": {"type":"object","additionalProperties":false,"required":["target_resource","reversible"],"properties":{"amount":{"type":"number","minimum":0},"currency":{"type":"string","pattern":"^[A-Z]{3}$"},"target_resource":{"type":"string","minLength":1,"maxLength":240},"reversible":{"type":"boolean"},"reversal_deadline":{"type":"string","format":"date-time"}}},
+    "created_at": {"type":"string","format":"date-time"},
+    "executed_at": {"type":"string","format":"date-time"},
+    "reverted_at": {"type":"string","format":"date-time"}
+  },
+  "allOf": [
+    {"if":{"properties":{"outcome":{"const":"approved"}},"required":["outcome"]},"then":{"required":["hitl"],"properties":{"hitl":{"required":["required","approver_id","approved_at"],"properties":{"required":{"const":true}}}}}},
+    {"if":{"properties":{"outcome":{"const":"reverted"}},"required":["outcome"]},"then":{"required":["parent_event_id","reverted_at"]}},
+    {"if":{"properties":{"outcome":{"const":"executed"}},"required":["outcome"]},"then":{"required":["executed_at"]}}
+  ]
+}

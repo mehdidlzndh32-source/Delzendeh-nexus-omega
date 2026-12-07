@@ -40,3 +40,13 @@ document.querySelectorAll('.suggestions button').forEach(button => button.addEve
   document.getElementById('assistantMessage').value = button.textContent;
   document.getElementById('assistantMessage').focus();
 }));
+
+// The sector portal is an honest prototype; it does not imply live integrations.
+const sectorsNav = document.querySelector('.main-nav');
+if (sectorsNav && !document.querySelector('a[href="sectors.html"]')) {
+  const sectorLink = document.createElement('a');
+  sectorLink.className = 'nav-link';
+  sectorLink.href = 'sectors.html';
+  sectorLink.innerHTML = '<span class="nav-icon">▦</span> اتوماسیون صنایع';
+  sectorsNav.appendChild(sectorLink);
+}

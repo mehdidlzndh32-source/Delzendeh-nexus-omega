@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="description" content="نمونه داشبورد اجرایی Delzendeh برای پایش درآمد، عامل‌ها، ریسک و تصمیم‌های نیازمند تأیید." />
+  <title>مرکز فرمان مالک | Delzendeh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="owner.css" />
+  <script defer src="owner.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">✳</span><span><b>delzendeh</b><small>EXECUTIVE INTELLIGENCE</small></span></a>
+      <div class="org"><span class="org-mark">D</span><span><b>Delzendeh Global</b><small>فضای کاری نمونه</small></span><span class="org-chevron">⌄</span></div>
+      <div class="side-label">فرماندهی</div>
+      <nav class="nav" aria-label="ناوبری داشبورد">
+        <a class="active" href="#overview"><span>◈</span> خلاصه اجرایی</a>
+        <a href="#revenue"><span>＄</span> ستون درآمد</a>
+        <a href="#orchestra"><span>✳</span> ارکستر هوش مصنوعی</a>
+        <a href="#governance"><span>⛨</span> حاکمیت و ریسک</a>
+        <a href="#decisions"><span>☷</span> صف تصمیم‌ها <i>۳</i></a>
+      </nav>
+      <div class="side-label">پلتفرم</div>
+      <nav class="nav"><a href="sectors.html"><span>▦</span> حوزه‌های عملیاتی</a><a href="index.html"><span>⌂</span> داشبورد عملیات</a></nav>
+      <div class="sidebar-foot"><span class="demo-dot"></span><span>نسخه نمایشی · داده نمونه</span></div>
+    </aside>
+
+    <main id="overview">
+      <header class="topbar"><button class="menu" id="menuToggle" aria-label="باز کردن ناوبری">☰</button><div class="crumb">مرکز فرمان <span>/</span> <b>نمای مالک</b></div><div class="top-actions"><span class="sample-label"><i></i> محیط آزمایشی</span><button class="top-icon" id="notification" aria-label="اعلان‌ها">♧<i></i></button><span class="owner-avatar" aria-label="مالک">م</span></div></header>
+      <div class="content">
+        <section class="hero"><div><div class="overline"><span class="pulse"></span> نمای اجرایی · نمونه داده</div><h1>سلام، مدیر <span>✦</span></h1><p>وضعیت درآمد، سامانه‌های هوشمند و تصمیم‌های در انتظار شما.</p></div><div class="hero-actions"><button class="btn ghost" id="refresh">↻ تازه‌سازی نما</button><button class="btn primary" id="briefButton">✧ ساخت خلاصه نمونه</button></div></section>
+        <div class="demo-banner"><span>ⓘ</span><span><b>حالت نمایشی:</b> اعداد، عامل‌ها، هشدارها و نمودارهای این صفحه داده‌های ساختگی هستند؛ اتصال زنده، درآمد واقعی یا تصمیم خودکار وجود ندارد.</span></div>
+
+        <section class="kpis" aria-label="شاخص‌های درآمدی نمونه">
+          <article class="kpi"><div class="kpi-head">درآمد ماهانه تکرارشونده <span class="kpi-icon emerald">↗</span></div><div class="kpi-value">$۲۴,۸۶۰</div><div class="kpi-note"><span class="up">↑ ۸٫۴٪</span> نسبت به ماه قبل <small>نمونه</small></div><div class="mini-chart emerald-line"><svg viewBox="0 0 140 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C12 29 18 31 27 23 S42 28 52 18 S66 24 77 13 S91 19 101 12 S116 14 126 5 S135 8 140 2"/></svg></div></article>
+          <article class="kpi"><div class="kpi-head">ARR پیش‌بینی‌شده <span class="kpi-icon violet">◷</span></div><div class="kpi-value">$۲۹۸,۳۲۰</div><div class="kpi-note">مدل ساده‌سازی‌شده بر مبنای MRR <small>نمونه</small></div><div class="mini-chart violet-line"><svg viewBox="0 0 140 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C14 30 18 28 30 29 S46 17 58 22 S75 15 86 17 S102 8 112 10 S131 3 140 2"/></svg></div></article>
+          <article class="kpi"><div class="kpi-head">ارزش طول عمر / هزینه جذب <span class="kpi-icon blue">◇</span></div><div class="kpi-value">۳٫۴ <small>×</small></div><div class="kpi-note">برآورد آزمایشی واحد اقتصادی <small>نمونه</small></div><div class="meter"><span style="width:68%"></span></div></article>
+          <article class="kpi"><div class="kpi-head">هزینه سامانه هوش مصنوعی <span class="kpi-icon coral">⌁</span></div><div class="kpi-value">$۱,۲۴۰</div><div class="kpi-note">دوره جاری · بدون اتصال به صورتحساب <small>نمونه</small></div><div class="meter coral-meter"><span style="width:39%"></span></div></article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel twin-panel"><div class="panel-head"><div><h2>دوقلوی دیجیتال سازمان</h2><p>نمای مفهومی جریان میان واحدهای نمونه</p></div><span class="tag demo-tag">نمای گرافیکی · نه تله‌متری</span></div><div class="twin-scene" id="twinScene"><canvas id="networkCanvas" aria-label="نمودار شبکه مفهومی واحدهای نمونه" role="img"></canvas><div class="scene-vignette"></div><div class="node-label label-commerce"><i></i> تجارت<span>۰۸ جریان</span></div><div class="node-label label-research"><i></i> پژوهش<span>۰۴ جریان</span></div><div class="node-label label-ops"><i></i> عملیات<span>۱۲ جریان</span></div><div class="node-label label-learning"><i></i> آموزش<span>۰۳ جریان</span></div><div class="scene-center"><div class="center-core">D</div><b>Delzendeh</b><small>گراف نمونه سازمانی</small></div><div class="scene-controls"><button id="toggleMotion" aria-pressed="false">Ⅱ توقف حرکت</button><button id="toggle2d" aria-pressed="false">◉ نمای ساده</button></div><span class="scene-note">داده ساختگی · بدون اتصال WebGL یا WebSocket</span></div><div class="twin-legend"><span><i class="legend-green"></i> نرمال (نمونه)</span><span><i class="legend-violet"></i> پردازش (نمونه)</span><span><i class="legend-amber"></i> نیازمند بررسی</span></div></article>
+          <article class="panel brief-panel"><div class="panel-head"><div><h2>خلاصه اجرایی</h2><p>نمونه متن؛ نه خروجی مدل زبانی</p></div><span class="ai-badge">✧ AI · نمایشی</span></div><div class="brief-date">دوشنبه · نمونه گزارش روزانه</div><p class="brief-copy" id="briefText">در داده نمونه، درآمد ماهانه روند افزایشی دارد. سه مورد پیشنهادی برای بررسی در صف تصمیم‌هاست. پیش از هر اقدام، منبع داده و اثر احتمالی را ارزیابی کنید.</p><div class="brief-divider"></div><h3>چه چیزی تغییر کرده؟</h3><div class="change-row"><span class="change-icon green">↗</span><span>MRR نمونه</span><b>+۸٫۴٪</b></div><div class="change-row"><span class="change-icon amber">!</span><span>پیشنهادهای نیازمند بررسی</span><b>۳ مورد</b></div><button class="text-button" id="explainButton">نمایش منبع و توضیح <span>←</span></button></article>
+        </section>
+
+        <section class="panel revenue-panel" id="revenue"><div class="panel-head"><div><h2>ستون فقرات درآمد</h2><p>ترکیب فرضی درآمد و پیش‌بینی ساده ۱۲ ماهه</p></div><div class="panel-actions"><label class="select-label" for="scenario">سناریو</label><select id="scenario"><option value="0">پایه · بدون رشد افزوده</option><option value="2">فرض افزایش تبدیل ۲٪</option><option value="5">فرض افزایش تبدیل ۵٪</option></select></div></div><div class="revenue-grid"><div class="revenue-chart"><div class="chart-summary"><span>درآمد دوره‌ای نمونه</span><b id="forecastLabel">$۲۴٫۹ هزار</b></div><div class="bars" id="forecastBars" role="img" aria-label="پیش‌بینی نمونه درآمد ۱۲ ماهه"></div><div class="chart-x"><span>ماه ۱</span><span>ماه ۳</span><span>ماه ۶</span><span>ماه ۹</span><span>ماه ۱۲</span></div><p class="chart-foot">سناریو فقط محاسبه نمایشی در مرورگر است و پیش‌بینی مالی محسوب نمی‌شود.</p></div><div class="leaderboard"><h3>منابع درآمدی نمونه</h3><div class="leader"><span class="leader-icon emerald">S</span><span><b>اشتراک سازمانی</b><small>درآمد نمونه</small></span><strong>$۱۲٫۴k</strong></div><div class="leader"><span class="leader-icon blue">U</span><span><b>مصرف API</b><small>درآمد نمونه</small></span><strong>$۷٫۱k</strong></div><div class="leader"><span class="leader-icon violet">M</span><span><b>بازارگاه</b><small>درآمد نمونه</small></span><strong>$۵٫۳k</strong></div><div class="anomaly"><span>◇</span><div><b>ناهنجاری واقعی شناسایی نشده</b><small>تحلیل نمونه اجرا نشده است.</small></div></div></div></div></article>
+
+        <section class="lower-grid">
+          <article class="panel orchestra" id="orchestra"><div class="panel-head"><div><h2>ارکستر عامل‌ها</h2><p>وضعیت ساختگی برای نمایش رابط</p></div><a href="sectors.html">حوزه‌ها <span>←</span></a></div><div class="agent-list"><div class="agent-row"><span class="agent-symbol emerald">✧</span><span class="agent-name"><b>همیار پژوهش</b><small>مدل نمونه · فقط نمایشی</small></span><span class="agent-state idle"><i></i> آماده</span><span class="agent-cost">$۰٫۰۴<small>هزینه نمونه</small></span></div><div class="agent-row"><span class="agent-symbol violet">⌁</span><span class="agent-name"><b>تحلیل‌گر درآمد</b><small>مدل نمونه · فقط نمایشی</small></span><span class="agent-state review"><i></i> بررسی</span><span class="agent-cost">$۰٫۱۲<small>هزینه نمونه</small></span></div><div class="agent-row"><span class="agent-symbol blue">▦</span><span class="agent-name"><b>دستیار عملیات</b><small>مدل نمونه · فقط نمایشی</small></span><span class="agent-state idle"><i></i> آماده</span><span class="agent-cost">$۰٫۰۲<small>هزینه نمونه</small></span></div></div><div class="cost-value"><span>هزینه نمایشی در برابر ارزش</span><div><b>$۰٫۱۸</b><i>هزینه نمونه</i><span> / </span><b class="value-good">$۲٫۸۰</b><i>ارزش فرضی</i></div></div></article>
+          <article class="panel governance" id="governance"><div class="panel-head"><div><h2>حاکمیت و ریسک</h2><p>وضعیت مستندات نمونه · فاقد گواهی</p></div><span class="risk-score">— <small>ارزیابی نشده</small></span></div><div class="compliance-row"><span>حریم خصوصی و داده</span><span class="compliance-state pending">نیازمند ارزیابی</span></div><div class="compliance-row"><span>امنیت اطلاعات</span><span class="compliance-state pending">نیازمند ارزیابی</span></div><div class="compliance-row"><span>حاکمیت مدل</span><span class="compliance-state pending">نیازمند ارزیابی</span></div><div class="explain-box"><span>ⓘ</span><div><b>قابلیت توضیح‌پذیری</b><p>تصمیم عملیاتی توسط این صفحه صادر نمی‌شود. اطلاعات هر پیشنهاد باید همراه با منبع و مالک انسانی بررسی شود.</p></div></div><div class="compliance-note">نمایش وضعیت به معنی انطباق GDPR، SOC 2 یا ISO 27001 نیست.</div></article>
+        </section>
+
+        <section class="panel decision-panel" id="decisions"><div class="panel-head"><div><h2>صف تصمیم‌های نیازمند تأیید</h2><p>هر مورد صرفاً پیشنهاد محلی است؛ تأیید، اجرای بیرونی انجام نمی‌دهد.</p></div><span class="queue-count" id="queueCount">۳ مورد</span></div><div class="decision-list" id="decisionList"></div></section>
+        <footer class="footer"><span>© ۱۴۰۵ Delzendeh · داشبورد مالک</span><span><i></i> محیط نمایشی · اتصال زنده وجود ندارد</span><a href="docs/GLOBAL-RESEARCH-CORE.md">اصول حاکمیت</a></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

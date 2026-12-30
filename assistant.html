@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delzendeh | دستیار هوش مصنوعی همه‌کاره</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assistant-widget.css" />
+<style>
+  body{margin:0;background:#0a111a;color:#e8eef5;font-family:'Vazirmatn',sans-serif;min-height:100vh;display:grid;place-items:center}
+  .wrap{max-width:640px;padding:40px 24px;text-align:center}
+  h1{font-size:22px;font-weight:600;margin:0 0 10px}
+  p{color:#8a98a6;font-size:13px;line-height:2;margin:0 0 18px}
+  .hint{display:inline-block;background:#111b26;border:1px solid #22303d;border-radius:10px;padding:14px 18px;font-size:12px;line-height:2;text-align:right}
+  code{background:#0e1924;border:1px solid #22303d;border-radius:5px;padding:1px 6px;direction:ltr;display:inline-block;font-size:11px}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>دستیار هوش مصنوعی همه‌کاره سازمان</h1>
+    <p>دایره شناور پایین صفحه را ببینید: با کلیک باز می‌شود، با کشیدن جابه‌جا می‌شود، با چرخ ماوس شفافیتش تغییر می‌کند و با دوبار کلیک صفحه را می‌خواند.</p>
+    <div class="hint">
+      برای اتصال به مدل واقعی: <code>assistant-config.example.js</code> را به <code>assistant-config.js</code> کپی کنید،
+      <code>endpoint</code> و <code>apiKey</code> را بدهید و در انتهای همین صفحه
+      <code>&lt;script src="assistant-config.js"&gt;&lt;/script&gt;</code> را فعال کنید.
+      بدون آن، ویجت در حالت نمایشی کار می‌کند.
+    </div>
+  </main>
+  <!-- <script src="assistant-config.js"></script> -->
+  <script src="assistant-widget.js"></script>
+</body>
+</html>

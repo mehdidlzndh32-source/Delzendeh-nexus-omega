@@ -1,0 +1,40 @@
+/* Delzendeh Omni Assistant — floating organizational AI widget */
+:root{--dza-teal:#4dd7c4;--dza-bg:#0c1620;--dza-panel:#111b26;--dza-border:#22303d;--dza-text:#e8eef5;--dza-muted:#8a98a6}
+.dza-root{position:fixed;z-index:2147483000;font-family:'Vazirmatn','DM Sans',sans-serif;color:var(--dza-text);direction:rtl;user-select:none}
+.dza-orb{position:relative;width:var(--dza-size,56px);height:var(--dza-size,56px);border-radius:50%;border:1px solid #2b756f;cursor:grab;display:flex;align-items:center;justify-content:center;gap:calc(var(--dza-size,56px)*.06);background:radial-gradient(circle at 30% 25%,#1c4a4c,#0f2530 70%);box-shadow:0 8px 26px #0009,0 0 0 3px #4dd7c41f,0 0 18px #4dd7c455;touch-action:none;transition:box-shadow .2s}
+.dza-orb:hover{box-shadow:0 8px 26px #0009,0 0 0 3px #4dd7c433,0 0 26px #4dd7c477}
+.dza-orb.dragging{cursor:grabbing}
+.dza-orb span{width:calc(var(--dza-size,56px)*.06);min-width:3px;border-radius:5px;background:#56ddc7;transform:skew(-22deg);pointer-events:none}
+.dza-orb span:nth-child(1){height:calc(var(--dza-size,56px)*.2)}
+.dza-orb span:nth-child(2){height:calc(var(--dza-size,56px)*.3)}
+.dza-orb span:nth-child(3){height:calc(var(--dza-size,56px)*.24)}
+.dza-orb .dza-pulse{position:absolute;inset:-4px;border-radius:50%;border:1px solid #4dd7c455;animation:dzaPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes dzaPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.dza-panel{position:absolute;width:380px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100vh - 24px);background:var(--dza-panel);border:1px solid var(--dza-border);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #000b;opacity:var(--dza-opacity,1)}
+.dza-panel[hidden]{display:none}
+.dza-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--dza-border);background:#0e1924;cursor:move}
+.dza-head b{font-size:12px;font-weight:600}
+.dza-head small{font-size:9px;color:var(--dza-muted);display:block}
+.dza-head .dza-grow{flex:1;min-width:0}
+.dza-iconbtn{border:0;background:#16232f;color:#b8c4cf;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:13px;display:grid;place-items:center}
+.dza-iconbtn:hover{background:#1d2d3b;color:#fff}
+.dza-settings{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:9px 12px;border-bottom:1px solid var(--dza-border);background:#0e1924;font-size:10px;color:var(--dza-muted)}
+.dza-settings input[type=range]{width:100%;accent-color:var(--dza-teal)}
+.dza-settings[hidden]{display:none}
+.dza-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;user-select:text}
+.dza-msg{max-width:92%;padding:9px 11px;border-radius:10px;font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;position:relative}
+.dza-msg.user{align-self:flex-start;background:#17302f;border:1px solid #24534f}
+.dza-msg.bot{align-self:flex-end;background:#16222e;border:1px solid #25333f}
+.dza-msg.system{align-self:center;background:#1a2430;border:1px dashed #2c3a47;color:var(--dza-muted);font-size:10px}
+.dza-msg .dza-copy{position:absolute;left:-28px;top:4px;opacity:0;transition:.15s}
+.dza-msg:hover .dza-copy{opacity:1}
+.dza-msg img{max-width:100%;border-radius:6px;margin-top:6px;display:block;border:1px solid #2a3946}
+.dza-actions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--dza-border);background:#0e1924}
+.dza-chip{border:1px solid #2a3a48;background:#14212d;color:#b6c3cf;border-radius:999px;font:500 10px 'Vazirmatn',sans-serif;padding:5px 10px;cursor:pointer}
+.dza-chip:hover{border-color:#3c6a66;color:#7fe6d8}
+.dza-form{display:flex;gap:7px;padding:9px 12px 11px;border-top:1px solid var(--dza-border);background:#0e1924}
+.dza-form input{flex:1;min-width:0;background:#0a131c;border:1px solid #24323f;border-radius:8px;color:var(--dza-text);font:12px 'Vazirmatn',sans-serif;padding:8px 10px;outline:none}
+.dza-form input:focus{border-color:#3c6a66}
+.dza-form button{background:var(--dza-teal);color:#07201e;border:0;border-radius:8px;font:700 11px 'Vazirmatn',sans-serif;padding:0 14px;cursor:pointer}
+.dza-form button:disabled{opacity:.5;cursor:wait}
+.dza-resize{position:absolute;left:0;bottom:0;width:16px;height:16px;cursor:nesw-resize;background:linear-gradient(45deg,transparent 50%,#3c5a5a 50%,#3c5a5a 60%,transparent 60%,transparent 72%,#3c5a5a 72%,#3c5a5a 82%,transparent 82%)}
